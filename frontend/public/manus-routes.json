@@ -1,0 +1,12 @@
+{
+  "routes": [
+    { "path": "/", "title": "Home" },
+    { "path": "/register", "title": "Register" },
+    { "path": "/login", "title": "Login" },
+    { "path": "/hospitals", "title": "Hospitals" },
+    { "path": "/doctors", "title": "Doctors" },
+    { "path": "/book", "title": "Book Appointment" },
+    { "path": "/appointments", "title": "My Appointments" },
+    { "path": "/admin", "title": "Hospital Admin" }
+  ]
+}
