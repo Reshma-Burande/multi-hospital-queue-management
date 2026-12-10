@@ -1,4 +1,9 @@
 # AI-Powered Smart Hospital Queue & Appointment Management System (MediQueue AI)
+## Live Demo
+
+[Open MediQueue AI Website](PASTE_YOUR_VERCEL_URL_HERE)
+
+---
 
 A full-stack college final-year project built with **React + Vite** (frontend), **Python FastAPI + SQLAlchemy + SQLite** (backend), **Google Gemini API**, **TF-IDF RAG**, **n8n webhooks**, **MCP stdio tools**, and an **OpenClaw admin briefing workflow**.
 
