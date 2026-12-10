@@ -1,0 +1,50 @@
+[
+  {
+    "id": "faq-booking",
+    "category": "appointments",
+    "title": "How to Book an Appointment",
+    "content": "Patients can register and sign in on MediQueue AI, browse hospitals by city or department, choose an available doctor and time slot, and submit the booking form. Confirming an appointment automatically generates a sequential daily queue token (such as T-001) and calculates an advisory estimated wait time."
+  },
+  {
+    "id": "faq-tokens",
+    "category": "queue",
+    "title": "Automatic Queue Token Generation",
+    "content": "Queue tokens are generated automatically per doctor per day starting from T-001. Your actual queue position depends on active tokens ahead of you with status waiting, called, or in_progress. Estimated wait times are advisory predictions and remain separate from your actual queue position."
+  },
+  {
+    "id": "faq-cancellation",
+    "category": "appointments",
+    "title": "Appointment Cancellation Policy",
+    "content": "Patients can cancel any upcoming booked or checked-in appointment from the Patient Dashboard. Cancelling an appointment immediately updates the linked queue token status to cancelled and recalculates estimated waiting times for remaining patients in that doctor's queue."
+  },
+  {
+    "id": "faq-opd-checkin",
+    "category": "visit",
+    "title": "OPD Check-In and Token Statuses",
+    "content": "Queue tokens move through waiting, called, in_progress, and completed states (or skipped if a patient is unavailable when called). Please arrive at the hospital OPD desk 10 to 15 minutes before your called turn and monitor the Live Queue Status page."
+  },
+  {
+    "id": "faq-emergency",
+    "category": "emergency",
+    "title": "Emergency Care vs OPD Appointments",
+    "content": "MediQueue AI is designed for scheduled outpatient (OPD) consultations and queue tracking. For acute chest pain, severe trauma, breathing difficulty, or medical emergencies, go directly to the nearest 24x7 Emergency / Casualty department rather than waiting in an OPD queue."
+  },
+  {
+    "id": "faq-fees",
+    "category": "billing",
+    "title": "Consultation Fees and Payment",
+    "content": "Each doctor's standard OPD consultation fee is displayed transparently on the Doctor Directory and Booking Summary pages before you confirm. Consultation fees are settled at the hospital reception counter or billing desk during check-in."
+  },
+  {
+    "id": "faq-ai-limits",
+    "category": "ai_policy",
+    "title": "AI Assistant Scope and Medical Disclaimer",
+    "content": "The MediQueue AI Hospital Assistant answers general hospital service questions such as hospital locations, departments, OPD timings, fees, booking steps, and queue policies. It never provides medical diagnoses, prescriptions, or treatment recommendations."
+  },
+  {
+    "id": "faq-wait-prediction",
+    "category": "queue",
+    "title": "How Waiting-Time Prediction Works",
+    "content": "Waiting-time estimates combine the actual number of patients ahead in SQLite, historical completed consultation durations (or specialty baseline averages when no consultations are completed yet today), and optional Gemini AI reasoning. Estimates may vary if a consultation takes longer than usual."
+  }
+]

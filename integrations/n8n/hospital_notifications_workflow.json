@@ -1,0 +1,149 @@
+{
+  "name": "MediQueue AI — Appointment & Queue Notifications",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "mediqueue-events",
+        "responseMode": "onReceived",
+        "options": {}
+      },
+      "id": "webhook-trigger",
+      "name": "MediQueue Webhook Trigger",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [220, 300]
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "string": [
+                  {
+                    "value1": "={{ $json.body.event }}",
+                    "operation": "equals",
+                    "value2": "appointment.booked"
+                  }
+                ]
+              },
+              "renameOutput": true,
+              "outputKey": "appointment_booked"
+            },
+            {
+              "conditions": {
+                "string": [
+                  {
+                    "value1": "={{ $json.body.event }}",
+                    "operation": "equals",
+                    "value2": "appointment.cancelled"
+                  }
+                ]
+              },
+              "renameOutput": true,
+              "outputKey": "appointment_cancelled"
+            },
+            {
+              "conditions": {
+                "string": [
+                  {
+                    "value1": "={{ $json.body.event }}",
+                    "operation": "equals",
+                    "value2": "queue.status_updated"
+                  }
+                ]
+              },
+              "renameOutput": true,
+              "outputKey": "queue_status_updated"
+            }
+          ]
+        }
+      },
+      "id": "event-router",
+      "name": "Route Hospital Event",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3,
+      "position": [470, 300]
+    },
+    {
+      "parameters": {
+        "values": {
+          "string": [
+            {
+              "name": "notification_title",
+              "value": "Appointment Confirmed — Token {{ $json.body.data.token_code }}"
+            },
+            {
+              "name": "notification_body",
+              "value": "Your appointment with {{ $json.body.data.doctor_name }} at {{ $json.body.data.hospital_name }} on {{ $json.body.data.appointment_date }} ({{ $json.body.data.time_slot }}) is confirmed. Advisory wait estimate: ~{{ $json.body.data.estimated_wait_mins }} mins."
+            }
+          ]
+        }
+      },
+      "id": "format-booked",
+      "name": "Format Booking Notification",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3,
+      "position": [740, 140]
+    },
+    {
+      "parameters": {
+        "values": {
+          "string": [
+            {
+              "name": "notification_title",
+              "value": "Appointment Cancelled — Token {{ $json.body.data.token_code }}"
+            },
+            {
+              "name": "notification_body",
+              "value": "Your appointment #{{ $json.body.data.id }} with {{ $json.body.data.doctor_name }} has been cancelled."
+            }
+          ]
+        }
+      },
+      "id": "format-cancelled",
+      "name": "Format Cancellation Notification",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3,
+      "position": [740, 300]
+    },
+    {
+      "parameters": {
+        "values": {
+          "string": [
+            {
+              "name": "notification_title",
+              "value": "Live Queue Update — Token {{ $json.body.data.token_code }}"
+            },
+            {
+              "name": "notification_body",
+              "value": "Token {{ $json.body.data.token_code }} status is now '{{ $json.body.data.status }}' for {{ $json.body.data.doctor_name }}."
+            }
+          ]
+        }
+      },
+      "id": "format-queue",
+      "name": "Format Queue Alert",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3,
+      "position": [740, 460]
+    }
+  ],
+  "connections": {
+    "MediQueue Webhook Trigger": {
+      "main": [[{ "node": "Route Hospital Event", "type": "main", "index": 0 }]]
+    },
+    "Route Hospital Event": {
+      "main": [
+        [{ "node": "Format Booking Notification", "type": "main", "index": 0 }],
+        [{ "node": "Format Cancellation Notification", "type": "main", "index": 0 }],
+        [{ "node": "Format Queue Alert", "type": "main", "index": 0 }]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  }
+}
